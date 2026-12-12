@@ -4,7 +4,7 @@ const mysql = require('mysql2/promise');
 const app = express();
 
 app.get('/', (req, res) => {
-    res.send('Hello Kutkut! Docker CI/CD Project Running!');
+    res.send('Hello Kutkut! Automatic CI/CD Project Running!');
 });
 
 app.get('/db', async (req, res) => {
