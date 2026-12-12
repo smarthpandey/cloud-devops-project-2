@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    container_name: kutkut-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: kutkut-db
+    environment:
+      MYSQL_ROOT_PASSWORD: kutkut123
+      MYSQL_DATABASE: kutkut_db
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p kutkut123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql-data:
