@@ -1,12 +1,13 @@
 services:
   app:
-    build: .
+    image: smarthpandey/kutkut-node-mysql:latest
     container_name: kutkut-app
     ports:
-      - "3000:3000"
+      - "3001:3000"
     depends_on:
       db:
         condition: service_healthy
+    restart: unless-stopped
 
   db:
     image: mysql:8.0
@@ -21,6 +22,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
+    restart: unless-stopped
 
 volumes:
   mysql-data:
